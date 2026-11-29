@@ -54,18 +54,18 @@ function LoginForm() {
         Sign in to CyberTrace AI
       </h1>
 
-      <p className="mb-8 text-gray-500">
+      <p className="mb-8 ct-muted">
         Access your AI career assistant and career profile.
       </p>
 
       {verified && (
-        <p role="status" className="mb-5 text-green-600">
+        <p role="status" className="mb-5 text-green-400">
           Email verified successfully. You can now sign in.
         </p>
       )}
 
       {confirmationError && (
-        <p role="alert" className="mb-5 text-red-500">
+        <p role="alert" className="mb-5 text-red-400">
           Email verification failed. Please try again.
         </p>
       )}
@@ -82,7 +82,7 @@ function LoginForm() {
             autoComplete="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="w-full rounded-lg border p-3 text-black"
+            className="ct-input ct-auth-input"
             placeholder="you@example.com"
           />
         </div>
@@ -98,13 +98,13 @@ function LoginForm() {
             autoComplete="current-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="w-full rounded-lg border p-3 text-black"
+            className="ct-input ct-auth-input"
             placeholder="Enter your password"
           />
         </div>
 
         {error && (
-          <p role="alert" className="text-red-500">
+          <p role="alert" className="text-red-400">
             {error}
           </p>
         )}
@@ -120,12 +120,12 @@ function LoginForm() {
 
       <p className="mt-6 text-center">
         Don't have an account?{" "}
-        <Link href="/register" className="text-blue-500 underline">
+        <Link href="/register" className="text-sky-400 underline">
           Create an account
         </Link>
       </p>
 
-      <Link href="/" className="mt-6 text-center text-blue-500">
+      <Link href="/" className="mt-6 text-center text-sky-400">
         Back to CyberTrace AI
       </Link>
     </main>

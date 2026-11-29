@@ -1,26 +1,330 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   CYBERTRACE AI — GLOBAL DESIGN SYSTEM
+   Midnight Navy & Electric Blue
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  --background: #080f1e;
+  --foreground: #f1f5f9;
+
+  --surface: #111c2e;
+  --surface-elevated: #18283f;
+  --surface-hover: #20334e;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --accent: #38bdf8;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #aab9ce;
+  --text-muted: #94a3b8;
+
+  --border: #293b54;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --radius: 12px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-muted: var(--text-muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base styling */
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100vh;
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* Professional cards */
+
+.ct-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.ct-card-interactive {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.ct-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
+/* Primary buttons */
+
+.ct-button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 20px;
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ct-button-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.25);
+}
+
+/* Secondary buttons */
+
+.ct-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 20px;
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.ct-button-secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+/* Form fields */
+
+.ct-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  background: var(--background);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.ct-input::placeholder {
+  color: var(--text-muted);
+}
+
+.ct-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+textarea.ct-input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.ct-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Typography */
+
+.ct-heading {
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.ct-muted {
+  color: var(--text-secondary);
+}
+
+.ct-gradient-text {
+  background: linear-gradient(90deg, #60a5fa, #38bdf8);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Page layout */
+
+.ct-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.ct-hero {
+  background:
+    radial-gradient(
+      ellipse at 75% 0%,
+      rgba(37, 99, 235, 0.15),
+      transparent 55%
+    ),
+    var(--background);
+}
+
+/* Scrollbar */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #080f1e;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Subtle animations */
+
+@keyframes ct-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ct-fade-in {
+  animation: ct-fade-in 350ms ease-out both;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .ct-container {
+    padding: 0 16px;
+  }
+
+  .ct-card {
+    padding: 18px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Authentication fields: preserve contrast with browser autofill. */
+.ct-auth-input {
+  color-scheme: dark;
+  caret-color: var(--text-primary);
+}
+.ct-auth-input::placeholder {
+  opacity: 1;
+}
+.ct-auth-input:-webkit-autofill,
+.ct-auth-input:-webkit-autofill:hover,
+.ct-auth-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--background) inset;
+  caret-color: var(--text-primary);
+}
+.ct-auth-input:autofill {
+  color: var(--text-primary);
 }

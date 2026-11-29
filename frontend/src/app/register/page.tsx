@@ -52,7 +52,7 @@ export default function RegisterPage() {
         Create your CyberTrace AI account
       </h1>
 
-      <p className="mb-8 text-gray-500">
+      <p className="mb-8 ct-muted">
         Register to build your cybersecurity career profile.
       </p>
 
@@ -68,7 +68,7 @@ export default function RegisterPage() {
             autoComplete="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="w-full rounded-lg border p-3 text-black"
+            className="ct-input ct-auth-input"
             placeholder="you@example.com"
           />
         </div>
@@ -85,23 +85,23 @@ export default function RegisterPage() {
             autoComplete="new-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="w-full rounded-lg border p-3 text-black"
+            className="ct-input ct-auth-input"
             placeholder="Create a strong password"
           />
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm ct-muted">
             Use at least 12 characters, including uppercase,
             lowercase, a number, and a symbol.
           </p>
         </div>
 
         {error && (
-          <p role="alert" className="text-red-500">
+          <p role="alert" className="text-red-400">
             {error}
           </p>
         )}
 
         {message && (
-          <p role="status" className="text-green-600">
+          <p role="status" className="text-green-400">
             {message}
           </p>
         )}
@@ -117,12 +117,12 @@ export default function RegisterPage() {
 
       <p className="mt-6 text-center">
         Already registered?{" "}
-        <Link href="/login" className="text-blue-500 underline">
+        <Link href="/login" className="text-sky-400 underline">
           Sign in
         </Link>
       </p>
 
-      <Link href="/" className="mt-6 text-center text-blue-500">
+      <Link href="/" className="mt-6 text-center text-sky-400">
         Back to CyberTrace AI
       </Link>
     </main>
